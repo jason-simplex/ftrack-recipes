@@ -1,39 +1,41 @@
 # Get latest playable by type
 
-按一个任务类型，把所选镜头里最近一条能在网页播放器里播放的版本收成一份列表。内部看用 Asset Version List，给客户看用 Review Session。
+Collect the latest version that can play in the web player for one task type, across the selected shots, into one list. An Asset Version List is for the team. A Review Session is for a client.
 
 ## ✨ Features
 
-- 选择可以是项目、文件夹、场次，或一组镜头。工具会找出其中的镜头。
-- 任务类型来自这些镜头上真实存在的任务，一次只选一个。
-- 每个选项写成 `任务类型 · 12 个镜头 · 10 条可播放`。**个镜头** 是有这个任务的镜头数，**条可播放** 是将会收进来的版本数。
-- 每个任务上的每个 Asset，先看最新已发布版本。这一版在 `ftrack.server` 上没有 mp4 时，改用更早、最近的一条有 mp4 的版本。
-- **内部列表** 创建 Asset Version List，给项目内部看，默认勾选。
-- **客户审片** 创建 Review Session，给客户审片，默认不勾选，也不会自动邀请客户。
-- 提交后页面马上返回。进度和结果在 Jobs 里。
+- The selection can be a project, folder, sequence, episode, or a set of shots. The action finds the shots inside it.
+- Task types come from tasks that exist on those shots. Choose one.
+- Each option reads `Task type · 12 shots · 10 playable`. **Shots** counts shots that have this task. **Playable** counts versions that will be collected.
+- For each asset on a task, the newest published version is used when it has an mp4 on `ftrack.server`. Otherwise the closest older version of that same asset is used.
+- **Internal list** creates an Asset Version List for the team. It is on by default.
+- **Client review** creates a Review Session. It is off by default, and sharing stays manual.
+- Submit returns at once. Progress and the result are in Jobs.
 
 ## 🌟 Highlights
 
-- 想顺着镜头看一场戏的剪辑、灯光或合成时，不用再逐个镜头点开。
-- 某个镜头的最新版没有生成代理，但上一版的代理还在。列表里会放上一版，并在 Jobs 里写明用了更早的版本。
-- 同一镜头上有两个同类型任务，且各自都有可播放版本时，两条都会按镜头顺序放进去。
+- Review editorial, lighting, animation, or compositing across a sequence without opening each shot.
+- When the newest version has no proxy and an older one still does, the list keeps the older version and the Job records the change.
+- Two tasks of the same type on one shot can each add a playable version. Both stay in shot order.
 
 ## 🧭 How to use
 
-1. 选中一个场次、文件夹，或若干镜头。这些对象要属于同一个项目。
-2. 运行 **按类型获取最新可播放版本**。
-3. 在 **任务类型** 里选择，看清「个镜头」和「条可播放」。
-4. 需要内部列表就保留 **内部列表**。需要给客户审片再勾上 **客户审片**。至少留一个。
-5. 提交。提示 **已开始，请到作业查看。** 后，到 Jobs 查看结果。
-6. 打开生成的列表或 Review Session。名字由任务类型、所选对象和创建时间组成。
+The words on the form come from `language.json`. The default is Chinese. Set `"language"` to `"en"` before you rely on the English labels below, then restart the action process.
 
-更新这个 action 之后，先重启 Connect 或正在监听的 action 进程，ftrack 才会加载新文件。
+1. Select a project, folder, sequence, episode, or several shots. They must belong to one project.
+2. Run **Get latest playable by type**.
+3. Choose a **Task type** and read the shot and playable counts.
+4. Leave **Internal list** on for the team. Turn on **Client review** when you also want a Review Session. Keep at least one.
+5. Submit. After **Started. See Jobs for progress.**, open Jobs for the result.
+6. Open the list or Review Session. Its name is the task type, the selection, and the time it was created.
+
+Restart Connect or the action listener after you update this action, so ftrack loads the new file.
 
 ## ❓ FAQ
 
-- **菜单里找不到这个 action。** 当前选择是任务、资产或版本，或者选中的对象跨了多个项目。
-- **显示 2 个镜头，却只有 1 条可播放。** 有两个镜头带这个任务，但只有一个镜头有能播放的版本。没有已发布版本的镜头不会被收进来。
-- **最新版没有进列表，进的是更早一版。** 最新版在 `ftrack.server` 上没有 mp4。工具改用了最近一条有代理的版本。Jobs 里会写明用了哪一版，以及更新的那一版为什么没被使用。
-- **一个版本都没有，也没有生成列表。** 这些任务上没有可播放的 mp4。空列表和空的 Review Session 不会被创建。
-- **客户审片创建后客户没有收到通知。** 这个开关只创建 Review Session，不会邀请客户。分享仍在 ftrack 里手动完成。
-- **想改回英文。** 打开同目录的 `language.json`，把 `language` 改成 `en`，然后重启 action 进程。默认是 `zh`。
+- **The action is missing from the menu.** The selection is a task, asset, or version, or the selected objects belong to more than one project.
+- **The option says 2 shots and 1 playable.** Two shots have this task, and only one has a version that can play. Shots with no published version are left out.
+- **An older version is in the list.** The newest version has no mp4 on `ftrack.server`. The action used the closest older playable version. The Job names that version and why the newer one was skipped.
+- **No list was created.** None of these tasks have a playable mp4. The Job stops without an empty list or an empty Review Session.
+- **The client received no invite.** Client review only creates the Review Session. Share it from ftrack when you are ready.
+- **Switch the interface to English.** Open `language.json` in this folder, set `language` to `en`, and restart the action process. The default is `zh`.
